@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Primeiro Componente</title>
+    <script src="PopupInfo.js" defer></script>
+    <style>
+        span{
+            background-color: crimson !important;
+            font-size: 50px !important;
+        }
+    </style>
+</head>
+<template id="popup-template">
+    <style>
+      .wrapper { position: relative; display: inline-block; }
+        .info {
+            visibility: hidden; width: 200px; background-color: #333; color: #fff;
+            text-align: center; padding: 10px; border-radius: 6px;
+            position: absolute; z-index: 1; bottom: 125%; left: 50%;
+            margin-left: -100px; opacity: 0; transition: opacity 0.3s;
+        }
+        .icon:hover + .info { visibility: visible; opacity: 1; }</style>
+    <span class="wrapper"></span>
+    <spn class="icon">
+        img = "pinfo"
+    </spn>
+    <span class="info"  tabindex= 0 >
+        <slot name="text-info">texto padrao do componente PopupInfo</slot>
+    </span>
+</template>
+<body>
+    <popup-info>
+        <p slot="text-info">informacoes valiosas</p>
+    </popup-info>
+</body>
+</html>
